@@ -1,0 +1,157 @@
+{
+  "projectName": "my_region_mui",
+  "input": {
+    "vectorPmtiles": "./data/region.pmtiles",
+    "baseStyleJson": "./data/style.json",
+    "sourceName": "openmaptiles",
+    "vectorMaxZoom": 14
+  },
+  "paths": {
+    "assetsDir": "./assets",
+    "spritesDir": "./assets/sprites",
+    "fontsDir": "./assets/fonts",
+    "generatedStyle": "./assets/style.mui.json",
+    "polygonsDir": "./assets/polygons",
+    "tmpDir": "./tmp",
+    "outputDir": "./output",
+    "finalPmtiles": "./output/map.pmtiles",
+    "pmtilesBin": "pmtiles"
+  },
+  "assets": {
+    "spriteBaseUrl": "",
+    "fontBaseUrl": "",
+    "fontstacks": [
+      "Noto Sans Regular",
+      "Noto Sans Bold"
+    ],
+    "scripts": [
+      "latin"
+    ],
+    "concurrency": 2,
+    "delayMs": 100
+  },
+  "attribution": {
+    "bakedText": "© OpenStreetMap contributors",
+    "metadataHtml": "<a href=\"https://www.openstreetmap.org/copyright\">&copy; OpenStreetMap contributors</a>"
+  },
+  "style": {
+    "skipBuild": false,
+    "name": "My Region MUI 320x240",
+    "buildings": "z17",
+    "fontRegular": "Noto Sans Regular",
+    "fontBold": "Noto Sans Bold",
+    "stripNameJa": false,
+    "roadsMinorMinZoom": 14
+  },
+  "render": {
+    "workers": 4,
+    "mode": "tile",
+    "margin": 0,
+    "batchSize": 64,
+    "recycleEvery": 25000,
+    "dither": 0,
+    "colours": 64,
+    "quality": 75,
+    "effort": 7,
+    "mvtCacheSize": 64
+  },
+  "budget": {
+    "maxMergedGiB": 27.5
+  },
+  "tiers": [
+    {
+      "name": "01_overview_z0_11",
+      "priority": 1,
+      "optional": false,
+      "sources": [
+        {
+          "type": "bbox",
+          "bbox": [
+            -123.1,
+            37.1,
+            -121.6,
+            38.2
+          ],
+          "minZoom": 0,
+          "maxZoom": 11,
+          "margin": 0
+        }
+      ]
+    },
+    {
+      "name": "02_region_mid_z12_15",
+      "priority": 4,
+      "optional": true,
+      "sources": [
+        {
+          "type": "bbox",
+          "bbox": [
+            -122.75,
+            37.25,
+            -121.75,
+            38.05
+          ],
+          "minZoom": 12,
+          "maxZoom": 15,
+          "margin": 1
+        }
+      ]
+    },
+    {
+      "name": "03_focus_poly_z16_17",
+      "priority": 3,
+      "optional": false,
+      "sources": [
+        {
+          "type": "geojson",
+          "path": "./data/my_focus_area.geojson",
+          "filter": {
+            "property": "name",
+            "values": [
+              "My Target District"
+            ]
+          },
+          "zooms": [
+            16,
+            17
+          ],
+          "margin": 0
+        }
+      ]
+    },
+    {
+      "name": "04_hotspot_z18",
+      "priority": 2,
+      "optional": false,
+      "sources": [
+        {
+          "type": "bbox",
+          "bbox": [
+            -122.45,
+            37.75,
+            -122.38,
+            37.81
+          ],
+          "zooms": [
+            18
+          ],
+          "margin": 0
+        }
+      ]
+    }
+  ],
+  "samples": [
+    {
+      "name": "downtown_z17",
+      "lon": -122.4194,
+      "lat": 37.7749,
+      "zoom": 17
+    },
+    {
+      "name": "hotspot_z18",
+      "lon": -122.4089,
+      "lat": 37.7855,
+      "zoom": 18
+    }
+  ]
+}

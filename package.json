@@ -1,0 +1,24 @@
+{
+  "name": "meshtastic-mui-pmtiles-builder",
+  "version": "1.0.0",
+  "description": "Zero-HTTP, resumable Vector-to-PNG PMTiles v3 builder targeting Meshtastic device-ui (MUI >= v2.8.1) and LilyGo T-Deck Plus (320x240 RGB565).",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20 <25"
+  },
+  "scripts": {
+    "fetch:assets": "python ./scripts/fetch_assets.py",
+    "build:style": "python ./scripts/build_style.py",
+    "prepare:tiles": "python ./scripts/prepare_tiles.py --strict-samples",
+    "build:all": "node ./scripts/run_pipeline.mjs",
+    "merge:only": "node ./scripts/run_pipeline.mjs --merge-only",
+    "extract:samples": "node ./scripts/extract_samples.mjs"
+  },
+  "dependencies": {
+    "@maplibre/maplibre-gl-native": "^6.4.1",
+    "pmtiles": "^4.5.0",
+    "sharp": "^0.35.5"
+  }
+}

@@ -1,0 +1,222 @@
+{
+  "projectName": "japan_mui",
+  "input": {
+    "vectorPmtiles": "./data/japan.pmtiles",
+    "baseStyleJson": "./data/osm-bright-style.json",
+    "sourceName": "openmaptiles",
+    "vectorMaxZoom": 14
+  },
+  "paths": {
+    "assetsDir": "./assets",
+    "spritesDir": "./assets/sprites",
+    "fontsDir": "./assets/fonts",
+    "generatedStyle": "./assets/style.mui.json",
+    "polygonsDir": "./assets/polygons",
+    "tmpDir": "./tmp",
+    "outputDir": "./output",
+    "finalPmtiles": "./output/japan_mui.pmtiles",
+    "pmtilesBin": "pmtiles"
+  },
+  "assets": {
+    "spriteBaseUrl": "",
+    "fontBaseUrl": "",
+    "fontstacks": [
+      "Noto Sans Regular",
+      "Noto Sans Bold"
+    ],
+    "scripts": [
+      "latin",
+      "cjk"
+    ],
+    "concurrency": 2,
+    "delayMs": 100
+  },
+  "attribution": {
+    "bakedText": "© OpenStreetMap contributors",
+    "metadataHtml": "<a href=\"https://www.openstreetmap.org/copyright\">&copy; OpenStreetMap contributors</a>"
+  },
+  "style": {
+    "skipBuild": false,
+    "name": "Japan MUI 320x240",
+    "buildings": "z17",
+    "fontRegular": "Noto Sans Regular",
+    "fontBold": "Noto Sans Bold",
+    "stripNameJa": true,
+    "roadsMinorMinZoom": 14
+  },
+  "render": {
+    "workers": 4,
+    "mode": "tile",
+    "margin": 0,
+    "batchSize": 64,
+    "recycleEvery": 25000,
+    "dither": 0,
+    "colours": 64,
+    "quality": 75,
+    "effort": 7,
+    "mvtCacheSize": 64
+  },
+  "budget": {
+    "maxMergedGiB": 27.5
+  },
+  "tiers": [
+    {
+      "name": "01a_japan_low_z0_11",
+      "priority": 1,
+      "optional": false,
+      "sources": [
+        {
+          "type": "bbox",
+          "bbox": [
+            122.5,
+            20.0,
+            154.5,
+            45.9
+          ],
+          "minZoom": 0,
+          "maxZoom": 6,
+          "margin": 0
+        },
+        {
+          "type": "jp_n03",
+          "prefectures": "all",
+          "minZoom": 7,
+          "maxZoom": 11,
+          "margin": 1
+        }
+      ]
+    },
+    {
+      "name": "01b_primary_region_z12_15",
+      "priority": 3,
+      "optional": false,
+      "sources": [
+        {
+          "type": "jp_n03",
+          "prefectures": [
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "minZoom": 12,
+          "maxZoom": 13,
+          "margin": 1
+        },
+        {
+          "type": "jp_n03",
+          "prefectures": [
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "minZoom": 14,
+          "maxZoom": 15,
+          "margin": 0
+        }
+      ]
+    },
+    {
+      "name": "01c_secondary_region_z12_15",
+      "priority": 6,
+      "optional": true,
+      "sources": [
+        {
+          "type": "jp_n03",
+          "prefectures": [
+            25,
+            26,
+            27,
+            28,
+            29,
+            30
+          ],
+          "minZoom": 12,
+          "maxZoom": 13,
+          "margin": 1
+        },
+        {
+          "type": "jp_n03",
+          "prefectures": [
+            25,
+            26,
+            27,
+            28,
+            29,
+            30
+          ],
+          "minZoom": 14,
+          "maxZoom": 15,
+          "margin": 0
+        }
+      ]
+    },
+    {
+      "name": "02_kanto_z16",
+      "priority": 4,
+      "optional": false,
+      "sources": [
+        {
+          "type": "jp_n03",
+          "prefectures": [
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "zooms": [
+            16
+          ],
+          "margin": 0
+        }
+      ]
+    },
+    {
+      "name": "03_metro_cities_z17_18",
+      "priority": 2,
+      "optional": false,
+      "sources": [
+        {
+          "type": "jp_n03",
+          "prefectures": [
+            13,
+            27
+          ],
+          "municipalityCodes": [
+            "13101",
+            "27127"
+          ],
+          "zooms": [
+            17,
+            18
+          ],
+          "margin": 0
+        }
+      ]
+    }
+  ],
+  "samples": [
+    {
+      "name": "tokyo_station_z17",
+      "lon": 139.7671,
+      "lat": 35.6812,
+      "zoom": 17
+    },
+    {
+      "name": "osaka_station_z17",
+      "lon": 135.4959,
+      "lat": 34.7024,
+      "zoom": 17
+    }
+  ]
+}
