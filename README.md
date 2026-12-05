@@ -202,7 +202,7 @@ pmtiles show ./output/map.pmtiles
 3. **MLIT National Land Numerical Information (`国土数値情報 行政区域データ N03`):**
    - Required only if you use `type: "jp_n03"`. Redistributed via [`smartnews-smri/japan-topography`](https://github.com/smartnews-smri/japan-topography) (**MIT License**; SmartNews attribution optional, **MLIT original data attribution mandatory** whenever boundary datasets/derivatives are cited or redistributed, e.g., `Source: MLIT National Land Numerical Information (N03)` / `出典：国土交通省「国土数値情報（行政区域データ）」`).
 4. **Software & Font Licenses:**
-   - Pipeline scripts in `dist/`: **MIT License**
+   - Pipeline scripts in `dist/`: **GPL-3.0**
    - `@maplibre/maplibre-gl-native`: **BSD-2-Clause**
    - `pmtiles` JS / `go-pmtiles`: **BSD-3-Clause**
    - `sharp`: **Apache-2.0** (prebuilt binary packages bundle `libvips` **LGPL-3.0-or-later** and `libimagequant` **GPL-3.0-or-later** — keep GPL obligations in mind if redistributing bundled native binaries)

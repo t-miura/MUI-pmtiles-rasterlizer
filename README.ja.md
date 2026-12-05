@@ -194,7 +194,7 @@ pmtiles show ./output/map.pmtiles
 3. **国土交通省「国土数値情報（行政区域データ N03）」（`jp_n03` 利用時）:**
    - `jp_n03` ソースが参照するポリゴンは、**国土交通省「国土数値情報（行政区域データ N03）」** を元に、`smartnews-smri/japan-topography`（**MIT License**）で変換・公開されているデータです。境界データや派生物を引用・公開する際は、原典（例: `出典：国土交通省「国土数値情報（行政区域データ）」`）の明記が必要です。
 4. **ソフトウェアおよびフォントのライセンス:**
-   - `dist/` スクリプト群: **MIT License**
+   - `dist/` スクリプト群: **GPL-3.0**
    - `@maplibre/maplibre-gl-native`: **BSD-2-Clause**
    - `pmtiles` JS / `go-pmtiles`: **BSD-3-Clause**
    - `sharp`: **Apache-2.0**（配布されているビルド済みネイティブモジュールには `libvips` **LGPL-3.0-or-later** および減色ライブラリ `libimagequant` **GPL-3.0-or-later** が同梱されているため、バイナリ一式を再配布する場合は GPL 条項にご留意ください）
